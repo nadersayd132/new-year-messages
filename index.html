@@ -13,7 +13,301 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
   <script defer src="js/app.js"></script>
-  <link rel="stylesheet" href="./css/style.css">
+  <style>
+/* ==============================
+   Mobile Responsive Improvements
+============================== */
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.page-wrap,
+.admin-wrap {
+    width: calc(100% - 32px);
+    max-width: 900px;
+}
+
+img,
+input,
+textarea,
+button {
+    max-width: 100%;
+}
+
+/* Success Message */
+
+.success-message {
+    width: 100%;
+    max-width: 450px;
+    margin: 25px auto;
+    padding: clamp(22px, 5vw, 30px) 18px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(232, 199, 123, 0.4);
+    border-radius: 20px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    animation: successFade 0.5s ease;
+}
+
+.success-message[hidden] {
+    display: none !important;
+}
+
+.success-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #22c55e;
+    color: white;
+    font-size: 34px;
+}
+
+.success-message h2 {
+    color: var(--gold);
+    font-size: clamp(18px, 5vw, 22px);
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.success-message p {
+    color: var(--text);
+    line-height: 2;
+    font-size: clamp(13px, 3.5vw, 16px);
+    margin: 0;
+}
+
+@keyframes successFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablets and small screens */
+
+@media (max-width: 768px) {
+    .hero {
+        margin-top: 42px;
+    }
+
+    .dashboard {
+        padding-top: 30px;
+    }
+
+    .dashboard-head {
+        flex-wrap: wrap;
+    }
+
+    .message-meta {
+        flex-wrap: wrap;
+    }
+}
+
+/* Mobile Phones */
+
+@media (max-width: 540px) {
+
+    .page-wrap,
+    .admin-wrap {
+        width: calc(100% - 26px);
+    }
+
+    .topbar {
+        height: 65px;
+    }
+
+    .brand {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .year-pill {
+        font-size: 11px;
+        padding: 5px 10px;
+    }
+
+    .hero {
+        margin-top: 32px;
+    }
+
+    .hero-symbol {
+        font-size: 34px;
+        margin-top: 10px;
+    }
+
+    .hero h1 {
+        font-size: clamp(29px, 9vw, 40px);
+        line-height: 1.5;
+        letter-spacing: -0.5px;
+    }
+
+    .hero-copy {
+        font-size: 12px;
+        line-height: 2;
+        padding: 0 5px;
+    }
+
+    .message-card,
+    .login-card {
+        margin-top: 22px;
+        padding: 19px 15px;
+        border-radius: 17px;
+    }
+
+    .card-heading {
+        gap: 10px;
+        margin-bottom: 17px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    label {
+        font-size: 12px;
+        margin-top: 15px;
+    }
+
+    input,
+    textarea {
+        font-size: 16px;
+        padding: 13px 12px;
+        border-radius: 10px;
+    }
+
+    textarea {
+        min-height: 135px;
+    }
+
+    .form-footer {
+        font-size: 10px;
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
+    .primary-btn {
+        min-height: 48px;
+        font-size: 14px;
+    }
+
+    .privacy-note {
+        font-size: 10px;
+        line-height: 1.8;
+    }
+
+    .login-card {
+        margin-top: 35px;
+    }
+
+    .admin-title {
+        font-size: 22px;
+    }
+
+    .dashboard {
+        padding-top: 25px;
+    }
+
+    .dashboard-head {
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .dashboard-head .secondary-btn {
+        width: 100%;
+    }
+
+    .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin: 20px 0;
+    }
+
+    .stat-card {
+        padding: 12px 10px;
+        min-width: 0;
+    }
+
+    .stat-card strong {
+        font-size: 21px;
+    }
+
+    .inbox-toolbar {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .inbox-toolbar h2 {
+        font-size: 16px;
+    }
+
+    .message-item {
+        padding: 14px;
+    }
+
+    .message-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 7px;
+    }
+
+    .message-body {
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    .delete-btn {
+        min-height: 36px;
+        padding: 7px 13px;
+    }
+
+    footer {
+        padding: 30px 0 18px;
+    }
+}
+
+/* Very small phones */
+
+@media (max-width: 360px) {
+
+    .page-wrap,
+    .admin-wrap {
+        width: calc(100% - 20px);
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .message-card,
+    .login-card {
+        padding: 15px 12px;
+    }
+
+    .year-pill {
+        font-size: 10px;
+    }
+
+    .stat-card strong {
+        font-size: 19px;
+    }
+}</style>
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
