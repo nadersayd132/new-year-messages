@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d20">
+  <meta name="description" content="شارك رسالة لطيفة بمناسبة السنة الجديدة.">
+  <title>رسالة للسنة الجديدة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <main class="page-wrap">
+    <nav class="topbar"><a class="brand" href="index.html">✦ NEW YEAR <span>MESSAGES</span></a><span class="year-pill">2027 ✨</span></nav>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> بداية جديدة • ذكريات أجمل</div>
+      <div class="hero-symbol" aria-hidden="true">✧</div>
+      <h1>سنة جديدة،<br><span>ورسالة منك تفرق.</span></h1>
+      <p class="hero-copy">سيبلي رسالة للسنة الجديدة. كلمة حلوة، ذكرى، أمنية أو حتى نصيحة… هتفضل عندي ذكرى جميلة.</p>
+      <section class="message-card">
+        <div class="card-heading"><div><span class="small-label">YOUR MESSAGE</span><h2>اكتب رسالتك</h2></div><span class="card-star">✦</span></div>
+        <form id="message-form">
+          <label for="sender">اسمك <span class="optional">(اختياري)</span></label>
+          <input id="sender" name="sender" maxlength="60" placeholder="تحب أُناديك بإيه؟">
+          <label for="message">رسالتك <span class="required">*</span></label>
+          <textarea id="message" name="message" rows="5" minlength="2" maxlength="1500" required placeholder="اكتب اللي في قلبك..."></textarea>
+          <input class="hp-field" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-footer"><span id="char-count">0 / 1500</span><span>رسالتك هتوصلي بشكل خاص 🔒</span></div>
+          <button class="primary-btn" id="send-btn" type="submit"><span>إرسال الرسالة</span><span aria-hidden="true">✦</span></button>
+          <p id="form-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <p class="privacy-note">🔒 رسالتك خاصة، ومش هتظهر للزوار التانيين.</p>
+    </section>
+    <footer>صُنعت بحب لاستقبال سنة جديدة <span>✦</span></footer>
+  </main>
+</body>
+</html>
